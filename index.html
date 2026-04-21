@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Fabrice LINGLART – FL Stratégimmo</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&family=Lora:ital@1&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #f2f0ed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Raleway', sans-serif;
+  padding: 24px 16px;
+}
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+/* TOP BAR */
+.top-bar { height: 4px; background: #F8A83D; }
+
+/* HERO */
+.hero {
+  padding: 32px 28px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.photo {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  border: 2px solid #F8A83D;
+  object-fit: cover;
+  object-position: center 10%;
+  flex-shrink: 0;
+}
+.hero-info { flex: 1; }
+.hero-nom {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1C1C1C;
+  letter-spacing: -0.2px;
+  margin-bottom: 2px;
+}
+.hero-titre {
+  font-size: 10px;
+  font-weight: 600;
+  color: #F8A83D;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.hero-spec {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 11.5px;
+  color: #999;
+  line-height: 1.5;
+}
+.logo { width: 64px; flex-shrink: 0; }
+
+/* ACTIONS */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #f0f0f0;
+}
+.act {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  text-decoration: none;
+  gap: 4px;
+  border-right: 1px solid #f0f0f0;
+}
+.act:last-child { border-right: none; }
+.act:hover { background: #fdfaf6; }
+.act-icon { font-size: 18px; }
+.act-lbl { font-size: 9px; font-weight: 700; color: #888; letter-spacing: 1px; text-transform: uppercase; }
+
+/* LISTE CONTACTS */
+.list { padding: 0 28px; }
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f7f7f7;
+  text-decoration: none;
+}
+.list-item:last-child { border-bottom: none; }
+.list-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #F8A83D;
+  flex-shrink: 0;
+}
+.list-body { flex: 1; }
+.list-lbl { font-size: 9px; color: #bbb; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.list-val { font-size: 12.5px; color: #1C1C1C; font-weight: 600; margin-top: 1px; }
+.list-arr { font-size: 12px; color: #ddd; }
+
+/* RÉSEAUX */
+.socials {
+  padding: 18px 28px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.soc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+}
+.soc:hover { border-color: #F8A83D; color: #F8A83D; }
+.soc-dot { width: 5px; height: 5px; border-radius: 50%; }
+.soc-dot.li { background: #0077B5; }
+.soc-dot.fb { background: #1877F2; }
+.soc-dot.ig { background: #E1306C; }
+.soc-dot.tw { background: #1C1C1C; }
+
+/* GOOGLE */
+.google {
+  margin: 0 28px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #F8A83D;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.g-stars { font-size: 13px; letter-spacing: 1px; }
+.g-text { flex: 1; }
+.g-title { font-size: 12px; font-weight: 700; color: #1C1C1C; }
+.g-sub { font-size: 10px; color: #bbb; }
+.g-arr { font-size: 12px; color: #F8A83D; }
+
+/* QR + SAVE */
+.bottom { padding: 20px 28px; border-top: 1px solid #f0f0f0; display: flex; align-items: center; gap: 20px; }
+.qr-img { border: 1px solid #eee; border-radius: 4px; padding: 6px; }
+.save-btn {
+  flex: 1;
+  display: block;
+  padding: 13px;
+  background: #F8A83D;
+  color: #fff;
+  text-align: center;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* FOOTER */
+.footer {
+  padding: 10px 28px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+.footer p { font-size: 9px; color: #ccc; letter-spacing: 0.3px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-bar"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="https://flstrategimmo.github.io/carte/PROFIL.jpg" class="photo" alt="Fabrice LINGLART">
+    <div class="hero-info">
+      <div class="hero-nom">Fabrice LINGLART</div>
+      <div class="hero-titre">Gérant · FL Stratégimmo</div>
+      <div class="hero-spec">Investissement immobilier locatif<br>Lens · Arras · Artois</div>
+    </div>
+    <img src="https://flstrategimmo.github.io/carte/LOGO%20JPEG.jpg" class="logo" alt="FL Stratégimmo">
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <a href="tel:+33767509295" class="act">
+      <span class="act-icon">📞</span>
+      <span class="act-lbl">Appeler</span>
+    </a>
+    <a href="mailto:contact@flstrategimmo.com" class="act">
+      <span class="act-icon">✉️</span>
+      <span class="act-lbl">Email</span>
+    </a>
+    <a href="https://wa.me/33767509295" class="act">
+      <span class="act-icon">💬</span>
+      <span class="act-lbl">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="list">
+    <a href="tel:+33767509295" class="list-item">
+      <div class="list-dot"></div>
+      <div class="list-body">
+        <div class="list-lbl">Téléphone</div>
+        <div class="list-val">07 67 50 92 95</div>
+      </div>
+      <span class="list-arr">›</span>
+    </a>
+    <a href="mailto:contact@flstrategimmo.com" class="list-item">
+      <div class="list-dot"></div>
+      <div class="list-body">
+        <div class="list-lbl">Email</div>
+        <div class="list-val">contact@flstrategimmo.com</div>
+      </div>
+      <span class="list-arr">›</span>
+    </a>
+    <a href="https://www.flstrategimmo.fr" target="_blank" class="list-item">
+      <div class="list-dot"></div>
+      <div class="list-body">
+        <div class="list-lbl">Site web</div>
+        <div class="list-val">www.flstrategimmo.fr</div>
+      </div>
+      <span class="list-arr">›</span>
+    </a>
+    <a href="https://maps.google.com/?q=17+rue+Marcellin+Berthelot+62300+Lens" target="_blank" class="list-item">
+      <div class="list-dot"></div>
+      <div class="list-body">
+        <div class="list-lbl">Adresse</div>
+        <div class="list-val">17 rue Marcellin Berthelot · 62300 Lens</div>
+      </div>
+      <span class="list-arr">›</span>
+    </a>
+  </div>
+
+  <!-- RÉSEAUX -->
+  <div class="socials">
+    <a href="https://www.linkedin.com/in/fabricelinglart" target="_blank" class="soc">
+      <span class="soc-dot li"></span>LinkedIn
+    </a>
+    <a href="https://www.facebook.com/share/1B3MFeXp5A/" target="_blank" class="soc">
+      <span class="soc-dot fb"></span>Facebook
+    </a>
+    <a href="https://www.instagram.com/flstrategimmo/" target="_blank" class="soc">
+      <span class="soc-dot ig"></span>Instagram
+    </a>
+    <a href="https://twitter.com/FabriceLINGLART" target="_blank" class="soc">
+      <span class="soc-dot tw"></span>X / Twitter
+    </a>
+  </div>
+
+  <!-- AVIS GOOGLE -->
+  <a href="https://www.google.com/search?q=FL+Strategimmo+Lens+avis" target="_blank" class="google">
+    <span class="g-stars">⭐⭐⭐⭐⭐</span>
+    <div class="g-text">
+      <div class="g-title">Laisser un avis Google</div>
+      <div class="g-sub">Votre avis nous aide beaucoup</div>
+    </div>
+    <span class="g-arr">›</span>
+  </a>
+
+  <!-- QR + SAVE -->
+  <div class="bottom">
+    <img class="qr-img"
+      src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=https://flstrategimmo.github.io/carte&color=1C1C1C&bgcolor=FFFFFF"
+      width="80" height="80" alt="QR Code">
+    <a href="data:text/vcard;charset=utf-8,BEGIN:VCARD%0AVERSION:3.0%0AFN:Fabrice%20LINGLART%0AORG:FL%20Strat%C3%A9gimmo%0ATITLE:G%C3%A9rant%0ATEL:+33767509295%0AEMAIL:contact%40flstrategimmo.com%0AURL:https%3A%2F%2Fwww.flstrategimmo.fr%0AADR:;;17%20rue%20Marcellin%20Berthelot;Lens;;62300;France%0AEND:VCARD"
+       download="Fabrice_LINGLART.vcf" class="save-btn">
+      ➕ Enregistrer le contact
+    </a>
+  </div>
+
+  <div class="footer">
+    <p>CPI 62062023000000003 · SNPI · RC Pro en vigueur · © FL Stratégimmo 2026</p>
+  </div>
+</div>
+</body>
+</html>
